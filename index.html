@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#e91e75">
+<title>شات ♡</title>
+<style>
+:root{--p1:#ff5c9a;--p2:#e91e75;--bg:#fff0f6;--bg2:#ffe0ee;--ink:#4a1030;--mute:#b36b8c;--card:#fff;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+.hidden{display:none!important}
+/* login */
+#login{height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#ffd1e4,#ff8fbd 60%,#ff5c9a)}
+.lcard{width:100%;max-width:360px;background:#fff;border-radius:28px;padding:30px 24px;box-shadow:0 20px 50px rgba(233,30,117,.3);text-align:center}
+.heart{font-size:46px;line-height:1;margin-bottom:6px;animation:beat 1.6s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.lcard h1{margin:6px 0 4px;font-size:22px;color:var(--p2)}
+.lcard p{margin:0 0 20px;color:var(--mute);font-size:14px}
+.lcard input{width:100%;border:2px solid var(--bg2);background:var(--bg);border-radius:16px;padding:14px 16px;font:inherit;font-size:16px;color:var(--ink);margin-bottom:12px;outline:none}
+.lcard input:focus{border-color:var(--p1)}
+.btn{width:100%;border:0;border-radius:16px;padding:14px;font:inherit;font-size:17px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--p1),var(--p2));cursor:pointer}
+.btn:disabled{opacity:.6}
+#err{color:#d6204f;font-size:14px;min-height:20px;margin:0 0 10px}
+/* app */
+#app{height:100dvh;display:flex;flex-direction:column;max-width:760px;margin:0 auto;background:var(--bg);position:relative}
+header{flex:none;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;box-shadow:0 2px 12px rgba(233,30,117,.35);z-index:2}
+.av{width:42px;height:42px;border-radius:50%;background:#fff3;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.hn{flex:1;min-width:0}
+.hn b{display:block;font-size:17px}
+.hn span{font-size:12.5px;opacity:.92}
+#out{background:#fff3;border:0;color:#fff;border-radius:12px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+#list{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px 8px;display:flex;flex-direction:column;gap:4px;background:
+ radial-gradient(circle at 20% 10%,#ffe0ee 0,transparent 40%),radial-gradient(circle at 80% 90%,#ffd1e4 0,transparent 40%),var(--bg)}
+.day{align-self:center;background:#fff;color:var(--mute);font-size:12px;padding:4px 12px;border-radius:12px;margin:10px 0 6px;box-shadow:0 1px 4px #e91e7518}
+.row{display:flex;width:100%}
+.row.me{justify-content:flex-start}
+.row.them{justify-content:flex-end}
+.b{max-width:80%;padding:9px 13px 6px;border-radius:20px;font-size:16px;line-height:1.5;word-wrap:break-word;overflow-wrap:anywhere;white-space:pre-wrap;box-shadow:0 1px 3px #e91e7520}
+.me .b{background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;border-bottom-right-radius:6px}
+.them .b{background:#fff;color:var(--ink);border-bottom-left-radius:6px}
+.t{display:block;font-size:11px;opacity:.7;margin-top:2px;text-align:left;white-space:normal}
+.pending .b{opacity:.65}
+#empty{margin:auto;text-align:center;color:var(--mute);font-size:15px}
+#empty div{font-size:40px}
+form{flex:none;display:flex;align-items:flex-end;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--bg2)}
+#msg{flex:1;resize:none;border:2px solid var(--bg2);background:var(--bg);border-radius:22px;padding:10px 16px;font:inherit;font-size:16px;color:var(--ink);max-height:120px;outline:none;line-height:1.4}
+#msg:focus{border-color:var(--p1)}
+#send{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--p1),var(--p2));color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#send svg{width:22px;height:22px;transform:scaleX(-1)}
+#bell{background:#fff3;border:0;color:#fff;border-radius:12px;padding:8px 10px;font-size:16px;cursor:pointer}
+#bell.on{background:#fff;color:var(--p2)}
+#panel{position:absolute;inset:0;background:#4a103080;z-index:5;display:flex;align-items:center;justify-content:center;padding:18px}
+#panel .box{background:#fff;border-radius:24px;padding:22px 18px;width:100%;max-width:380px;max-height:90dvh;overflow:auto;font-size:15px;line-height:1.7}
+#panel h2{margin:0 0 8px;color:var(--p2);font-size:19px}
+#panel .btn{margin:6px 0;padding:11px;font-size:15px}
+#panel .btn.alt{background:var(--bg2);color:var(--p2)}
+#panel small{color:var(--mute);display:block;margin-top:6px}
+#panel code{display:block;direction:ltr;text-align:left;background:var(--bg);padding:8px 10px;border-radius:10px;font-size:13px;word-break:break-all;margin:6px 0}
+#panel a.btn{display:block;text-align:center;text-decoration:none}
+#conn{position:absolute;top:calc(70px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#4a1030;color:#fff;font-size:12px;padding:5px 12px;border-radius:12px;z-index:3}
+</style>
+</head>
+<body>
+<section id="login">
+  <div class="lcard">
+    <div class="heart">💗</div>
+    <h1>شات خاص</h1>
+    <p>ادخل بالاسم والباسوورد</p>
+    <input id="u" placeholder="الاسم" autocomplete="username" autocapitalize="off">
+    <input id="pw" type="password" placeholder="الباسوورد" autocomplete="current-password">
+    <div id="err"></div>
+    <button class="btn" id="go">دخول</button>
+  </div>
+</section>
+
+<section id="app" class="hidden">
+  <header>
+    <div class="av" id="av">💗</div>
+    <div class="hn"><b id="who"></b><span id="status"></span></div>
+    <button id="bell" aria-label="الإشعارات">🔔</button>
+    <button id="out">خروج</button>
+  </header>
+  <div id="panel" class="hidden"><div class="box">
+    <h2>🔔 الإشعارات</h2>
+    <div id="pst"></div>
+    <button class="btn" id="penable">تفعيل إشعارات المتصفح</button>
+    <p style="margin:12px 0 0"><b>على الموبايل حتى والموقع مقفول:</b><br>نزّل تطبيق ntfy (مجاني) واشترك في الموضوع ده:</p>
+    <code id="topic">...</code>
+    <a class="btn" id="nlink" href="#">افتح في ntfy</a>
+    <button class="btn alt" id="ntest">جرّب إشعار</button>
+    <small>الإشعار بيقول "رسالة جديدة" بس، من غير نص الرسالة.</small>
+    <button class="btn alt" id="pclose" style="margin-top:12px">قفل</button>
+  </div></div>
+  <div id="conn" class="hidden">بيتصل...</div>
+  <div id="list"></div>
+  <form id="f" autocomplete="off">
+    <textarea id="msg" rows="1" placeholder="اكتب رسالة..." enterkeyhint="send"></textarea>
+    <button id="send" type="submit" aria-label="إرسال"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.5 21.5 23 12 2.5 2.5 2.5 10l14 2-14 2z"/></svg></button>
+  </form>
+</section>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey:"AIzaSyCxBJzNM-rT4kOVrzZHpS18BhoatSzKryM",
+  authDomain:"maram-baraa-chat.firebaseapp.com",
+  databaseURL:"https://maram-baraa-chat-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"maram-baraa-chat",
+  appId:"1:1020004781445:web:b7f3ff2214e850f01dc8ec"
+});
+const auth=firebase.auth(), db=firebase.database();
+const $=id=>document.getElementById(id);
+const USERS={
+  "حبيبتي":{email:"maram@maram-chat.app",id:"m"},
+  "مرام":{email:"maram@maram-chat.app",id:"m"},
+  "maram":{email:"maram@maram-chat.app",id:"m"},
+  "براء":{email:"baraa@maram-chat.app",id:"b"},
+  "baraa":{email:"baraa@maram-chat.app",id:"b"}
+};
+const BY_EMAIL={"maram@maram-chat.app":"m","baraa@maram-chat.app":"b"};
+const norm=s=>s.trim().replace(/[\u064B-\u065F\u0640]/g,"").toLowerCase();
+let me=null, other=null, ref=null, stateRef=null, otherRef=null, typingTimer=null, lastTyping=0;
+
+$("go").onclick=login;
+$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+$("u").addEventListener("keydown",e=>{if(e.key==="Enter")$("pw").focus()});
+async function login(){
+  const name=norm($("u").value), u=USERS[name];
+  $("err").textContent="";
+  if(!u){$("err").textContent="الاسم غلط";return}
+  $("go").disabled=true;
+  try{
+    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+    await auth.signInWithEmailAndPassword(u.email,$("pw").value);
+  }catch(e){
+    $("err").textContent=(e.code==="auth/network-request-failed")?"مفيش نت":"الباسوورد غلط";
+  }
+  $("go").disabled=false;
+}
+$("out").onclick=()=>{ if(stateRef) stateRef.set({on:false,ts:firebase.database.ServerValue.TIMESTAMP}); auth.signOut(); };
+
+auth.onAuthStateChanged(user=>{
+  if(!user){ teardown(); $("app").classList.add("hidden"); $("login").classList.remove("hidden"); $("pw").value=""; return }
+  me=BY_EMAIL[user.email]; if(!me){auth.signOut();return}
+  other=me==="b"?"m":"b";
+  $("login").classList.add("hidden"); $("app").classList.remove("hidden");
+  $("who").textContent=other==="m"?"حبيبتي 💗":"براء";
+  $("av").textContent=other==="m"?"🌸":"💗";
+  start();
+});
+
+function teardown(){
+  if(ref){ref.off();ref=null} if(otherRef){otherRef.off();otherRef=null}
+  $("list").innerHTML=""; seen={}; lastDay="";
+}
+let seen={}, lastDay="";
+function dayLabel(ts){
+  const d=new Date(ts), n=new Date();
+  const k=x=>x.getFullYear()+"-"+x.getMonth()+"-"+x.getDate();
+  const y=new Date(n);y.setDate(n.getDate()-1);
+  if(k(d)===k(n))return "النهاردة"; if(k(d)===k(y))return "امبارح";
+  return d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"});
+}
+function timeStr(ts){return new Date(ts).toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"})}
+function nearBottom(){const l=$("list");return l.scrollHeight-l.scrollTop-l.clientHeight<140}
+function render(key,m,pending){
+  const l=$("list"); const stick=nearBottom()||m.u===me;
+  const emp=$("empty"); if(emp)emp.remove();
+  let el=seen[key];
+  const ts=m.t&&typeof m.t==="number"?m.t:Date.now();
+  if(!el){
+    const dl=dayLabel(ts);
+    if(dl!==lastDay){const d=document.createElement("div");d.className="day";d.textContent=dl;l.appendChild(d);lastDay=dl}
+    el=document.createElement("div"); seen[key]=el; l.appendChild(el);
+  }
+  el.className="row "+(m.u===me?"me":"them")+(pending?" pending":"");
+  el.innerHTML="";
+  const b=document.createElement("div");b.className="b";
+  b.appendChild(document.createTextNode(m.x));
+  const t=document.createElement("span");t.className="t";t.textContent=timeStr(ts);
+  b.appendChild(t); el.appendChild(b);
+  if(stick) l.scrollTop=l.scrollHeight;
+}
+function start(){
+  teardown();
+  loadedAt=0; setTimeout(()=>{loadedAt=Date.now()-1500},2500); ensureTopic().catch(()=>{});
+  const l=$("list");
+  l.innerHTML='<div id="empty"><div>💌</div>ابعت أول رسالة</div>';
+  ref=db.ref("messages").orderByChild("t").limitToLast(500);
+  ref.on("child_added",s=>{const v=s.val();render(s.key,v,false);if(loadedAt&&v.u!==me&&typeof v.t==="number"&&v.t>=loadedAt)notify(v)},e=>{$("err").textContent=""; console.error(e)});
+  ref.on("child_changed",s=>render(s.key,s.val(),false));
+  ref.on("child_removed",s=>{const e=seen[s.key]; if(e){e.remove();delete seen[s.key]}});
+  stateRef=db.ref("state/"+me);
+  stateRef.onDisconnect().set({on:false,ts:firebase.database.ServerValue.TIMESTAMP});
+  stateRef.set({on:true,typing:0,ts:firebase.database.ServerValue.TIMESTAMP});
+  otherRef=db.ref("state/"+other);
+  otherRef.on("value",s=>{
+    const v=s.val(), st=$("status");
+    if(!v){st.textContent="";return}
+    if(v.on&&v.typing&&Date.now()-v.typing<6000)st.textContent="بيكتب...";
+    else if(v.on)st.textContent="أونلاين";
+    else if(v.ts)st.textContent="آخر ظهور "+timeStr(v.ts);
+    else st.textContent="";
+  });
+  db.ref(".info/connected").on("value",s=>{$("conn").classList.toggle("hidden",s.val()===true)});
+}
+setInterval(()=>{ if(otherRef) otherRef.once("value").then(s=>{const v=s.val();if(v&&v.on&&v.typing&&Date.now()-v.typing>=6000)$("status").textContent="أونلاين"}).catch(()=>{}) },4000);
+
+
+/* ---- notifications ---- */
+let loadedAt=0, unread=0, baseTitle=document.title, actx=null;
+function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.setValueAtTime(880,actx.currentTime);o.frequency.setValueAtTime(1175,actx.currentTime+.12);g.gain.setValueAtTime(.18,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.35);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.36)}catch(e){}}
+function setUnread(n){unread=n;document.title=n?"("+n+") 💗 "+baseTitle:baseTitle}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)setUnread(0)});
+window.addEventListener("focus",()=>setUnread(0));
+document.addEventListener("pointerdown",()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}},{once:true});
+let swReg=null;
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(r=>{swReg=r}).catch(()=>{})}
+function notify(m){
+  const who=other==="m"?"حبيبتي 💗":"براء";
+  beep(); if(navigator.vibrate)navigator.vibrate([120,60,120]);
+  if(document.hidden){
+    setUnread(unread+1);
+    if("Notification" in window&&Notification.permission==="granted"){
+      const o={body:m.x.slice(0,120),icon:"data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>"),tag:"chat",renotify:true,dir:"rtl",lang:"ar"};
+      try{ if(swReg&&swReg.showNotification)swReg.showNotification(who,o); else new Notification(who,o) }catch(e){try{new Notification(who,o)}catch(_){}}
+    }
+  } else { toast(who+": "+m.x.slice(0,60)) }
+}
+function toast(t){
+  const d=document.createElement("div");d.textContent=t;
+  d.style.cssText="position:absolute;top:calc(74px + env(safe-area-inset-top));left:12px;right:12px;background:#fff;color:#4a1030;border-radius:16px;padding:10px 14px;box-shadow:0 6px 20px #e91e7540;z-index:4;font-size:14px;border:2px solid #ff5c9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
+  $("app").appendChild(d);setTimeout(()=>d.remove(),3500);
+}
+function myTopic(){return db.ref("state/ntfy/"+me)}
+async function ensureTopic(){
+  const s=await myTopic().once("value"); let t=s.val();
+  if(!t){const a=new Uint8Array(12);crypto.getRandomValues(a);t="hb-"+[...a].map(x=>x.toString(16).padStart(2,"0")).join("");await myTopic().set(t)}
+  return t;
+}
+async function pushOther(){
+  try{
+    const t=(await db.ref("state/ntfy/"+other).once("value")).val(); if(!t)return;
+    fetch("https://ntfy.sh/",{method:"POST",body:JSON.stringify({topic:t,title:other==="m"?"حبيبتي 💗":"براء",message:"رسالة جديدة 💌",click:location.href.split("#")[0],priority:4,tags:["heart"]})}).catch(()=>{});
+  }catch(e){}
+}
+function refreshPanel(){
+  const st="Notification" in window?Notification.permission:"unsupported";
+  $("bell").classList.toggle("on",st==="granted");
+  $("pst").textContent=st==="granted"?"✅ إشعارات المتصفح شغالة (لما الموقع مفتوح في الخلفية).":st==="denied"?"❌ إشعارات المتصفح متقفلة من إعدادات المتصفح.":st==="unsupported"?"المتصفح ده مش بيدعم إشعارات (على الآيفون ضيف الموقع للشاشة الرئيسية الأول).":"إشعارات المتصفح لسه مش مفعلة.";
+  $("penable").classList.toggle("hidden",st!=="default");
+}
+$("bell").onclick=async()=>{
+  $("panel").classList.remove("hidden");refreshPanel();
+  const t=await ensureTopic(); $("topic").textContent=t;
+  $("nlink").href="ntfy://ntfy.sh/"+t; 
+};
+$("pclose").onclick=()=>$("panel").classList.add("hidden");
+$("penable").onclick=async()=>{try{await Notification.requestPermission()}catch(e){}refreshPanel()};
+$("ntest").onclick=async()=>{const t=await ensureTopic();fetch("https://ntfy.sh/",{method:"POST",body:JSON.stringify({topic:t,title:"تجربة 💗",message:"الإشعارات شغالة",priority:3})}).then(()=>toast("اتبعت إشعار تجربة")).catch(()=>toast("فشل"))};
+
+const msg=$("msg");
+function grow(){msg.style.height="auto";msg.style.height=Math.min(msg.scrollHeight,120)+"px"}
+msg.addEventListener("input",()=>{
+  grow();
+  const now=Date.now();
+  if(stateRef&&now-lastTyping>2500){lastTyping=now;stateRef.update({typing:now})}
+});
+msg.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&!e.shiftKey&&!/Android|iPhone|iPad/i.test(navigator.userAgent)){e.preventDefault();$("f").requestSubmit()}
+});
+$("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const x=msg.value.trim(); if(!x||!me)return;
+  msg.value="";grow();msg.focus();
+  db.ref("messages").push({u:me,x:x.slice(0,2000),t:firebase.database.ServerValue.TIMESTAMP}).then(pushOther).catch(()=>{
+    msg.value=x;grow();alert("الرسالة متبعتتش، جرب تاني");
+  });
+  if(stateRef){lastTyping=0;stateRef.update({typing:0})}
+});
+document.addEventListener("visibilitychange",()=>{ if(stateRef&&!document.hidden)stateRef.update({on:true,typing:0}) });
+</script>
+</body>
+</html>
